@@ -14,7 +14,12 @@ class Local:
         return f"Local('{self.nome}', {self.coord_x}, {self.coord_y})"
 
 
-git config --global user.name
+a = Local('A', 0, 0)
+b = Local('B', 3, 4)
+c = Local('C', 2, 5)
+d = Local('D', 3, 3)
+e = Local('E', 7, 1)
+f = Local('F', 9, 6)
 
 
 
@@ -22,5 +27,5 @@ locais = [a, b, c, d, e, f]   # coloque os 6 aqui
 print(locais)
 for i in range(0, len(locais)):          # de fora: 1, 2, 3
     for j in range(0, len(locais)):      # de dentro: roda inteiro para CADA i
-        print(f'A distância do ponto {locais[i].nome} até o {locais[j].nome} é igual a {locais[i].distancia_ate(locais[j]):.2f}')
+        print(f'A distância do ponto {locais[i].nome} até o {locais[j].nome} é igual a {locais[i].distancia_ate(locais[j]):>2}')
 
