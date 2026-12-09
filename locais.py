@@ -1,10 +1,10 @@
 import math
 
 class Local:
-    def __init__(self, nome, coord_x,coord_y):
-        self.nome=nome
-        self.coord_x=coord_x
-        self.coord_y=coord_y
+    def __init__(self, nome, coord_x, coord_y):
+        self.nome = nome
+        self.coord_x = coord_x
+        self.coord_y = coord_y
 
     def distancia_ate(self, outra):
         dist = ((self.coord_x - outra.coord_x)**2 + (self.coord_y - outra.coord_y)**2)**0.5
@@ -17,6 +17,15 @@ class Local:
 class Rotas:
     def __init__(self, locais):
         self.locais=locais
+
+    def __repr__(self):
+        lista_de_nomes = []
+        for i in range(0, len(self.locais)):
+            lista_de_nomes.append(self.locais[i].nome)
+        lista_de_nomes.append(self.locais[0].nome)
+
+        return ' → '.join(lista_de_nomes)
+
 
     def distancia_total(self):
         total = 0
@@ -77,3 +86,5 @@ r1 = Rotas([a, b, c, d, e, f])
 r2 = Rotas([a, d, b, c, f, e])
 print(r1.distancia_total())
 print(r2.distancia_total())
+print(r2)
+print(r1)
