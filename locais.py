@@ -1,4 +1,8 @@
 from itertools import permutations
+import time
+import random
+
+
 
 class Local:
     def __init__(self, nome, coord_x, coord_y):
@@ -51,7 +55,7 @@ class ForcaBruta:
         for ordem in permutations(resto):
             rota = Rotas([sede] + list(ordem))      # dentro do for
             dist = rota.distancia_total()           # dentro do for
-            print(rota)
+            #print(rota)
             if dist < menor_rota:                   # dentro do for
                 menor_rota = dist
                 melhor_nome_rota = rota
@@ -94,6 +98,9 @@ quadrado = Rotas([q1, q2, q3, q4])
 print(quadrado.distancia_total())
 """
 
+
+
+
 a = Local('A', 0, 0)
 b = Local('B', 3, 4)
 c = Local('C', 2, 5)
@@ -124,9 +131,26 @@ sede = locais[0]      # 'A'
 resto = locais[1:] 
 
 
-
+"""
+inicio = time.perf_counter()
+# ... o código que você quer medir ...
 r1 = ForcaBruta(locais)
-
-
 r1.melhor_rota()
 
+fim = time.perf_counter()
+print(f'Levou {fim - inicio:.3f} segundos')"""
+
+lista_teste_de_caminhos=[8,9,10,11,12]
+
+
+for i in range(0,len(lista_teste_de_caminhos)):
+    lista_de_locais = []
+    for j in range(0,lista_teste_de_caminhos[i]):
+        lista_de_locais.append(Local(f'local {j}', random.randint(0,50), random.randint(0,50)))
+
+    inicio = time.perf_counter()
+    solver = ForcaBruta(lista_de_locais)
+    solver.melhor_rota()
+    fim = time.perf_counter()
+
+    print(f'n={lista_teste_de_caminhos[i]}  tempo={fim - inicio:.3f} s')
