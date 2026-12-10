@@ -1,4 +1,4 @@
-import math
+from itertools import permutations
 
 class Local:
     def __init__(self, nome, coord_x, coord_y):
@@ -35,6 +35,28 @@ class Rotas:
         return total
 
 
+class ForcaBruta:
+    def __init__(self, locais):
+        self.locais = locais
+
+    def melhor_rota(self):
+        rota_ini = Rotas(self.locais)
+        menor_rota = rota_ini.distancia_total()
+        melhor_nome_rota = rota_ini
+        for ordem in permutations(self.locais):
+            rota = Rotas(ordem)
+            if rota.distancia_total() < menor_rota:
+                menor_rota = rota.distancia_total()
+                melhor_nome_rota = rota
+            #print(rota, f'{rota.distancia_total():.2f}')
+        print(f'A menor rota é {melhor_nome_rota} com a distância {menor_rota:.2f}')
+        
+        
+        
+
+
+
+"""
 # 1. Triângulo 3-4-5
 t = Rotas([Local('T1', 0, 0), Local('T2', 3, 0), Local('T3', 3, 4)])
 print(t.distancia_total())
@@ -56,8 +78,6 @@ u = Rotas([Local('U1', 4, 4)])
 print(u.distancia_total())
 
 
-
-"""
 q1 = Local('Q1', 0, 0)
 q2 = Local('Q2', 1, 0)
 q3 = Local('Q3', 1, 1)
@@ -72,19 +92,22 @@ c = Local('C', 2, 5)
 d = Local('D', 3, 3)
 e = Local('E', 7, 1)
 f = Local('F', 9, 6)
+
 """
-
-
 locais = [a, b, c, d, e, f]   # coloque os 6 aqui
 print(locais)
 for i in range(0, len(locais)):          # de fora: 1, 2, 3
     for j in range(0, len(locais)):      # de dentro: roda inteiro para CADA i
         print(f'A distância do ponto {locais[i].nome} até o {locais[j].nome} é igual a {locais[i].distancia_ate(locais[j]):>2}')
+
 """
+
 # 6. Seus 6 locais, em duas ordens diferentes
-r1 = Rotas([a, b, c, d, e, f])
-r2 = Rotas([a, d, b, c, f, e])
-print(r1.distancia_total())
-print(r2.distancia_total())
-print(r2)
-print(r1)
+
+#r1 = ForcaBruta([a, b, c, d, e, f])
+
+r1 = ForcaBruta([a, b, c, d, e, f])
+
+
+r1.melhor_rota()
+
