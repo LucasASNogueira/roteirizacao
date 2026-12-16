@@ -1,72 +1,29 @@
-from itertools import permutations
+
 import time
 import random
+from local import*
+from solvers import*
 
 
+def menu():
+    while True:
+        print('\nBem vindo ao laboratório de teste para código digite o valor desejado para testar solver de interesse:')
+        print('1 - Força bruta')
+        print('2 - Vizinho mais próximo')
+        print('3 - Comparação')
+        opcao = input('Escolha: ')
 
-class Local:
-    def __init__(self, nome, coord_x, coord_y):
-        self.nome = nome
-        self.coord_x = coord_x
-        self.coord_y = coord_y
+        match opcao:
+            case '1':
+                somar()
+            case '2':
+                multiplicar()
+            case '0':
+                break
+            case _:
+                print('Opção inválida')
 
-    def distancia_ate(self, outra):
-        dist = ((self.coord_x - outra.coord_x)**2 + (self.coord_y - outra.coord_y)**2)**0.5
-        return dist
-
-    def __repr__(self):
-        return f"Local('{self.nome}', {self.coord_x}, {self.coord_y})"
-
-
-class Rotas:
-    def __init__(self, locais):
-        self.locais=locais
-
-    def __repr__(self):
-        lista_de_nomes = []
-        for i in range(0, len(self.locais)):
-            lista_de_nomes.append(self.locais[i].nome)
-        lista_de_nomes.append(self.locais[0].nome)
-
-        return ' → '.join(lista_de_nomes)
-
-
-    def distancia_total(self):
-        total = 0
-        for i in range(0, len(self.locais)-1):
-            total += self.locais[i].distancia_ate(self.locais[i+1])
-        total += self.locais[len(self.locais)-1].distancia_ate(self.locais[0])
-        return total
-
-
-class ForcaBruta:
-    def __init__(self, locais):
-        self.locais = locais
-        sede = locais[0]      # 'A'
-        resto = locais[1:] 
-
-    def melhor_rota(self):
-        sede = self.locais[0]
-        resto = self.locais[1:]
-
-        melhor_nome_rota = Rotas(self.locais)
-        menor_rota = melhor_nome_rota.distancia_total()
-
-        for ordem in permutations(resto):
-            rota = Rotas([sede] + list(ordem))      # dentro do for
-            dist = rota.distancia_total()           # dentro do for
-            #print(rota)
-            if dist < menor_rota:                   # dentro do for
-                menor_rota = dist
-                melhor_nome_rota = rota
-
-        print(f'A menor rota é {melhor_nome_rota} com a distância {menor_rota:.2f}')
-    
-        
-        
-        
-
-
+menu()
 
 """
 # 1. Triângulo 3-4-5
