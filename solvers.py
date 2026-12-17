@@ -7,7 +7,7 @@ class ForcaBruta:
         sede = locais[0]      # 'A'
         resto = locais[1:] 
 
-    def melhor_rota(self):
+    def resolver(self):
         sede = self.locais[0]
         resto = self.locais[1:]
 
@@ -22,7 +22,7 @@ class ForcaBruta:
                 menor_rota = dist
                 melhor_nome_rota = rota
 
-        print(f'A menor rota é {melhor_nome_rota} com a distância {menor_rota:.2f}')
+        return melhor_nome_rota
 
 
 class VizinhoMaisProximo:
@@ -52,12 +52,3 @@ class VizinhoMaisProximo:
         return Rotas(sequencia) 
     
     
-    
-    
-          # enquanto houver pendentes:
-        #     acha, entre os pendentes, o mais perto do atual
-        #     coloca ele na rota
-        #     tira ele dos pendentes
-        #     ele vira o atual
-        #
-        # devolve Rota(rota)
